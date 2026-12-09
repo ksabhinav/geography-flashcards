@@ -7,8 +7,6 @@ Live at: https://ksabhinav.github.io/geography-flashcards/
 ## Decks
 
 - `decks/ncert11-geo-ch07.js`: NCERT Class XI, Fundamentals of Physical Geography, chapter 7.
-- `decks/geography.js`: 430 UPSC geography cards in 14 decks (straits, seas, mountains, rivers, India, industries, coal, Earth's interior, time scale, continental drift, map drill and more).
-- `decks/geo-maps.js`: land outlines used by the locator maps. Generated, not for hand editing.
 
 ## Adding a deck
 
@@ -34,4 +32,4 @@ FC.deck({
 
 ## Progress
 
-Progress is stored in the browser (localStorage), per device. Export and Import on the home screen move it between devices. Cards marked "known" in the earlier single-page version are carried over once as learned.
+Progress is stored in the browser (localStorage), per device. Export and Import on the home screen move it between devices.
