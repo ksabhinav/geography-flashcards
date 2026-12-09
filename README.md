@@ -7,6 +7,7 @@ Live at: https://ksabhinav.github.io/geography-flashcards/
 ## Decks
 
 - `decks/ncert11-geo-ch07.js`: NCERT Class XI, Fundamentals of Physical Geography, chapter 7.
+- `decks/ncert11-geo-ch08.js`: the same book, chapter 8.
 
 ## Adding a deck
 
