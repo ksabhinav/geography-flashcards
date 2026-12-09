@@ -2,7 +2,16 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#f3efe6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1318" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Flashcards">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
 <title>Flashcards</title>
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -22,15 +31,17 @@
 --again-bg:#33201c;--hard-bg:#30281a;--good-bg:#1a2e23;--easy-bg:#1a2838;
 --shadow:0 1px 2px rgba(0,0,0,.3),0 10px 28px -14px rgba(0,0,0,.6)}}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--sans);-webkit-font-smoothing:antialiased}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden;-webkit-tap-highlight-color:transparent;overscroll-behavior-y:contain}
 button,input{font:inherit;color:inherit}
 button{cursor:pointer}
 button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 a{color:var(--acc)}
 @media (prefers-reduced-motion:no-preference){.card,.bcard{animation:in .18s ease-out}@keyframes in{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
 .btn,.grades button,.deck{transition:transform .08s,background-color .15s,border-color .15s}.btn:active,.grades button:active{transform:scale(.98)}}
-.wrap{max-width:740px;margin:0 auto;padding:28px 16px 64px}
-.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.wrap{max-width:740px;margin:0 auto;padding:calc(28px + env(safe-area-inset-top)) calc(16px + env(safe-area-inset-right)) 64px calc(16px + env(safe-area-inset-left))}
+.top{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:14px}
+.top>a{flex:none}.top .sub{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .top a{text-decoration:none;font-weight:500;font-size:.92rem}
 h1{font:600 2rem/1.15 var(--serif);letter-spacing:-.01em;margin:0}
 .hero{margin-bottom:18px}.hero .sub{margin:4px 0 0}
@@ -56,7 +67,12 @@ h2{font:600 .74rem var(--sans);text-transform:uppercase;letter-spacing:.09em;col
 .set input[type=number]{width:72px;padding:5px 8px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
 .prog{height:4px;border-radius:2px;background:var(--soft);overflow:hidden;margin-bottom:14px}
 .prog i{display:block;height:100%;background:var(--acc);border-radius:2px;transition:width .25s}
-.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px 26px 26px;min-height:360px;display:flex;flex-direction:column;gap:14px;box-shadow:var(--shadow)}
+.card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px 26px 26px;min-height:360px;display:flex;flex-direction:column;gap:14px;box-shadow:var(--shadow);will-change:transform}
+.card.flip{touch-action:pan-y;-webkit-user-select:none;user-select:none}
+.stamp{position:absolute;top:16px;right:18px;font:600 1rem var(--sans);letter-spacing:.04em;text-transform:uppercase;border:2px solid currentColor;border-radius:10px;padding:4px 12px;opacity:0;pointer-events:none}
+.dock{position:sticky;bottom:0;z-index:2;margin:0 -16px;padding:2px 16px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(to bottom,transparent,var(--bg) 22%)}
+.swipehint{display:none;font-size:.78rem;color:var(--mut);text-align:center;margin-top:10px}
+@media (hover:none){.keys{display:none}.swipehint{display:block}}
 .tag{align-self:flex-start;font:500 .7rem var(--sans);text-transform:uppercase;letter-spacing:.08em;color:var(--mut);background:var(--soft);border-radius:999px;padding:3px 10px}
 .q{font:500 1.75rem/1.25 var(--serif);letter-spacing:-.005em;margin:0;text-wrap:balance}
 .card:not(.flip) .q{margin:auto 0;text-align:center;padding:10px 0}
@@ -103,7 +119,7 @@ h2{font:600 .74rem var(--sans);text-transform:uppercase;letter-spacing:.09em;col
 .dg .acc{fill:var(--cool-s)}.dg .mk{fill:var(--mark)}.dg .br{fill:var(--mt)}.dg .bx{fill:var(--card);stroke:var(--line)}
 .figslot{min-height:120px}
 .fig.hl [data-k]{opacity:.2}.fig.hl [data-k].on{opacity:1}
-@media (max-width:480px){.wrap{padding-top:18px}h1{font-size:1.7rem}.card{padding:18px 18px 20px;min-height:320px}.q{font-size:1.45rem}.a{font-size:1.15rem}.grades button{font-size:.9rem}.deck{grid-template-columns:1fr}}
+@media (max-width:480px){.wrap{padding-top:calc(16px + env(safe-area-inset-top));padding-bottom:24px}h1{font-size:1.7rem}.card{padding:18px 18px 20px;min-height:calc(100dvh - 235px)}.q{font-size:1.45rem}.a{font-size:1.15rem}.grades button{font-size:.9rem}.deck{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -177,18 +193,31 @@ function draw(){
   if(!cur){app.innerHTML=h+'<div class="card"><p class="q">Done for now.</p><p class="a">Nothing more is due in this deck today. New cards unlock again tomorrow, or raise the daily limit in settings.</p><p><a class="btn" href="#/browse/'+sid+'">Browse the cards</a></p></div>';return}
   var c=cur.c,dk=cur.dk,s=st(dk,c);
   h+='<div class="card'+(flipped?' flip':'')+'" id="card"><div class="tag">'+(c.t||dk.title)+(s?'':' · new')+(cur.again?' · again':'')+'</div><p class="q">'+c.q+'</p>';
-  if(flipped)h+=back(dk,c);else h+=(c.qfig?figHTML(dk,c,c.qfig):'')+'<div class="hintline">'+(c.fig&&!c.qfig?'Picture on the back.':'')+'</div>';
+  if(flipped)h+='<span class="stamp" id="stamp"></span>'+back(dk,c);else h+=(c.qfig?figHTML(dk,c,c.qfig):'')+'<div class="hintline">'+(c.fig&&!c.qfig?'Picture on the back.':'')+'</div>';
   h+='</div>';
-  if(!flipped)h+='<button class="btn pri show" id="show">Show answer</button><p class="keys">Space shows the answer</p>';
+  h+='<div class="dock">';
+  if(!flipped)h+='<button class="btn pri show" id="show">Show answer</button><p class="keys">Space shows the answer</p><p class="swipehint">Tap the card to see the answer</p>';
   else{var base=cur.relapse?null:s,lab=['Again','Hard','Good','Easy'];h+='<div class="grades">';
     for(var g=1;g<=4;g++){var nx=cur.relapse?(g<3?null:s):next(base,g);h+='<button class="g'+g+'" data-g="'+g+'">'+lab[g-1]+'<small>'+(nx&&g>1?fmt(nx.i):'soon')+'</small></button>'}
-    h+='</div><p class="keys">Keys 1 to 4 grade the card</p>'}
+    h+='</div><p class="keys">Keys 1 to 4 grade the card. Drag the card right for Good, left for Again.</p><p class="swipehint">Swipe right for Good, left for Again</p>'}
+  h+='</div>';
   app.innerHTML=h;
   var sh=document.getElementById('show');if(sh)sh.onclick=flip;
-  document.getElementById('card').onclick=function(){if(!flipped)flip()};
+  var el=document.getElementById('card');el.onclick=function(){if(!flipped)flip()};if(flipped)swipe(el);
   app.querySelectorAll('[data-g]').forEach(function(b){b.onclick=function(){grade(+b.getAttribute('data-g'))}});
 }
 function flip(){if(cur&&!flipped){flipped=true;draw()}}
+/* Drag or swipe the answered card sideways: right grades Good, left grades Again. Vertical movement still scrolls. */
+function swipe(el){var x0=0,y0=0,dx=0,on=false,lock=0,st=document.getElementById('stamp');
+  el.addEventListener('pointerdown',function(e){if(e.pointerType==='mouse'&&e.button!==0)return;x0=e.clientX;y0=e.clientY;dx=0;on=true;lock=0;el.style.transition='none'});
+  el.addEventListener('pointermove',function(e){if(!on)return;var mx=e.clientX-x0,my=e.clientY-y0;
+    if(!lock){if(Math.abs(mx)<8&&Math.abs(my)<8)return;lock=Math.abs(mx)>Math.abs(my)?1:2;if(lock===1){try{el.setPointerCapture(e.pointerId)}catch(x){}}}
+    if(lock!==1)return;dx=mx;el.style.transform='translateX('+dx+'px) rotate('+(dx/32)+'deg)';
+    st.textContent=dx>0?'Good':'Again';st.className='stamp '+(dx>0?'g3':'g1');st.style.left=dx>0?'18px':'auto';st.style.right=dx>0?'auto':'18px';st.style.background='var(--card)';st.style.opacity=Math.min(1,Math.abs(dx)/90)});
+  function end(){if(!on)return;on=false;el.style.transition='transform .18s ease-out';
+    if(lock===1&&Math.abs(dx)>90){var g=dx>0?3:1;el.style.transform='translateX('+(dx>0?130:-130)+'%) rotate('+(dx>0?14:-14)+'deg)';setTimeout(function(){grade(g)},160)}
+    else{el.style.transform='';st.style.opacity=0}}
+  el.addEventListener('pointerup',end);el.addEventListener('pointercancel',end)}
 function requeue(n){cur.again=true;Q.splice(Math.min(n,Q.length),0,cur)}
 function grade(g){if(!cur||!flipped)return;var dk=cur.dk,c=cur.c,k=key(dk,c),s=S.cards[k];
   if(cur.relapse){if(g<3)requeue(g===1?3:6)}
@@ -216,6 +245,7 @@ document.addEventListener('keydown',function(e){if(e.target.tagName==='INPUT'||!
   if(e.key===' '||e.key==='Enter'){if(e.target.tagName==='BUTTON'||e.target.tagName==='A')return;e.preventDefault();flip()}
   else if(flipped&&e.key>='1'&&e.key<='4')grade(+e.key)});
 window.addEventListener('hashchange',route);
+if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(function(){});
 /* load every deck file listed in decks/manifest.js, then start */
 var files=FC.files.slice();(function load(){if(!files.length){FC.onload.forEach(function(f){try{f(S,today())}catch(e){}});save();return route()}var s=document.createElement('script');s.src='decks/'+files.shift();s.onload=load;s.onerror=load;document.head.appendChild(s)})();
 })();

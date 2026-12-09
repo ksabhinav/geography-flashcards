@@ -31,6 +31,12 @@ FC.deck({
 - `hl` lights up the parts of the picture marked `data-k="key"` and dims the rest, so one picture can serve many cards.
 - Pictures can use the shared classes in `index.html` (`f-cool`, `f-warm`, `f-neu`, `s-ink`, `tx`, `tb`, `ts` and so on), which follow light and dark mode.
 
+## On a phone
+
+Open the site in the phone's browser and add it to the home screen (Chrome: menu, Install app or Add to Home screen. Safari: Share, Add to Home Screen). It then opens full screen like an app and works offline after the first visit.
+
+In a study session, tap the card to see the answer, then swipe right for Good or left for Again. Hard and Easy are on the buttons.
+
 ## Progress
 
 Progress is stored in the browser (localStorage), per device. Export and Import on the home screen move it between devices.
