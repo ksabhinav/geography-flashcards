@@ -100,7 +100,7 @@
       { id: 'c04', t: C, q: 'CO2 and water vapour: found up to?', a: '<b>90 km</b>', fig: 'heights', hl: 'm90' },
       { id: 'c05', t: C, q: 'Most abundant gas?', a: '<b>Nitrogen</b>, about 78%', n: 'Asked in the chapter exercise. The percentage table was dropped from the rationalised text; oxygen is about 21%.' },
 
-      { id: 'g01', t: G, q: 'CO2: incoming vs outgoing radiation?', a: '<b>Transparent</b> to incoming solar, <b>opaque</b> to outgoing terrestrial', fig: 'co2' },
+      { id: 'g01', t: G, q: 'CO2 is transparent to which radiation? Opaque to which?', a: 'Transparent to <b>incoming solar</b> radiation, opaque to <b>outgoing terrestrial</b> radiation', fig: 'co2' },
       { id: 'g02', t: G, q: 'Gas behind the greenhouse effect?', a: '<b>Carbon dioxide</b>: absorbs terrestrial radiation and sends part back to the surface', fig: 'co2', hl: 'out' },
       { id: 'g03', t: G, q: 'Only gas whose volume is rising? Why?', a: '<b>CO2</b>, from burning of fossil fuels', n: 'The volume of the other gases is constant.' },
       { id: 'g04', t: G, q: 'Ozone: height range?', a: '<b>10 to 50 km</b>', fig: 'ozone' },
