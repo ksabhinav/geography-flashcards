@@ -140,7 +140,14 @@
       { id: 'v03', t: V, q: 'Where is temperature inversion normal throughout the year?', a: '<b>Polar areas</b>' },
       { id: 'v04', t: V, q: 'What does a surface inversion do to the lower atmosphere?', a: 'Promotes <b>stability</b>: smoke and dust collect beneath it, with dense morning fog in winter', n: 'It usually lasts a few hours, until the sun warms the earth.' },
       { id: 'v05', t: V, q: 'What is air drainage?', a: 'Cold, dense night air <b>flowing down slopes</b> and pooling in valley bottoms, with warm air above', fig: 'drainage' },
-      { id: 'v06', t: V, q: 'How does air drainage help plants?', a: 'It protects them from <b>frost damage</b>', fig: 'drainage' }
+      { id: 'v06', t: V, q: 'How does air drainage help plants?', a: 'It protects them from <b>frost damage</b>', fig: 'drainage' },
+
+      {"id": "p01", "t": "PYQ", "q": "True or false: in January in the northern hemisphere, isotherms bend equatorward over land and poleward over oceans, because the air over the oceans is warmer.", "a": "<b>Both true, and the reason explains it.</b>", "n": "UPSC 2025. Answer (a). Equatorward means south here, poleward means north.", "fig": "isobend"},
+      {"id": "p02", "t": "PYQ", "q": "True or false: the atmosphere is heated more by incoming solar radiation than by terrestrial radiation.", "a": "<b>False.</b> It is heated mainly from below, by <b>terrestrial</b> radiation, which CO2 and other greenhouse gases absorb well.", "n": "UPSC 2024. Answer (d): this statement false, the greenhouse gas statement true."},
+      {"id": "p03", "t": "PYQ", "q": "True or false: cold currents, the Gulf Stream and the North Atlantic Drift, make the North Atlantic colder in January.", "a": "<b>False.</b> Both are <b>warm</b> currents. They make the North Atlantic warmer, so the isotherms bend north.", "n": "UPSC 2024. Answer (a): only the statement on isotherms bending was correct.", "fig": "isobend"},
+      {"id": "p04", "t": "PYQ", "q": "Is insolation at the equator about 10 times that at the poles? What largely absorbs infrared rays?", "a": "<b>No</b>: about 320 vs 70 W/m², roughly 4½ times. Infrared is absorbed largely by <b>water vapour</b> in the lower atmosphere.", "n": "UPSC 2023. Answer (c).", "fig": "insol"},
+      {"id": "p05", "t": "PYQ", "q": "Why is the annual range of temperature higher in continental interiors than on coasts?", "a": "The <b>thermal difference between land and water</b>: land heats up and cools down faster.", "n": "UPSC 2013. Answer (a). The wrong options were altitude, strong winds and heavy rain in the interior.", "fig": "range"},
+      {"id": "p06", "t": "PYQ", "q": "Why does temperature normally fall with height? (2)", "a": "The atmosphere is <b>heated from below</b>, by the earth’s surface, and the air is <b>less dense</b> higher up.", "n": "UPSC 2012. Answer (c). The wrong option claimed more moisture higher up; there is less."}
     ]
   });
 })();

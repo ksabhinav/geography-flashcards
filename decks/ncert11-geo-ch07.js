@@ -138,7 +138,14 @@
       { id: 's20', t: S, q: 'What is the exosphere?', a: '<b>Uppermost layer</b>, above the thermosphere', n: 'Contents are extremely rarefied and it gradually merges with outer space. Very little is known about it.', fig: 'layers', hl: 'exo' },
       { id: 's21', t: S, q: 'Which layers do geographers focus on?', a: 'The <b>first two</b>: troposphere and stratosphere', fig: 'layers', hl: 'tropo strato' },
 
-      { id: 'e01', t: E, q: 'Elements of weather and climate? (6)', a: '<b>Temperature, pressure, winds, humidity, clouds, precipitation</b>' }
+      { id: 'e01', t: E, q: 'Elements of weather and climate? (6)', a: '<b>Temperature, pressure, winds, humidity, clouds, precipitation</b>' },
+
+      {"id": "p01", "t": "PYQ", "q": "True or false: dust is more in subtropical and temperate areas than in equatorial and polar regions, because they have less dry winds.", "a": "<b>First part true, reason false.</b> They have more dust because of <b>dry</b> winds.", "n": "UPSC 2025. Answer (c).", "fig": "dust"},
+      {"id": "p02", "t": "PYQ", "q": "True or false: the troposphere is thickest at the equator, because strong convection carries heat to great heights there.", "a": "<b>Both true, and the reason explains it.</b>", "n": "UPSC 2024. Answer (a).", "fig": "tropo", "hl": "h"},
+      {"id": "p03", "t": "PYQ", "q": "Does water vapour decrease with altitude? Is it at its maximum at the poles?", "a": "Decreases with altitude: <b>yes</b>. Maximum at the poles: <b>no</b>, it decreases from the equator to the poles.", "n": "UPSC 2024. Answer (a), 1 only."},
+      {"id": "p04", "t": "PYQ", "q": "True or false: the atmosphere is thickest over the equator, because of high insolation and strong convection there.", "a": "<b>Assertion false, reason true.</b> It is the <b>troposphere</b>, not the whole atmosphere, that is thickest at the equator.", "n": "UPSC 2004. Answer (d). Watch for \"atmosphere\" swapped in for \"troposphere\"."},
+      {"id": "p05", "t": "PYQ", "q": "Put these in order from the surface up: ionosphere, mesosphere, stratosphere, troposphere.", "a": "<b>Troposphere, stratosphere, mesosphere, ionosphere</b>", "n": "UPSC 1998. Answer (c).", "fig": "layers"},
+      {"id": "p06", "t": "PYQ", "q": "Why does the ionosphere help radio communication? Is ozone the reason?", "a": "It reflects radio waves because of its <b>electrically charged ions</b>. Ozone is not the reason.", "n": "UPSC 1996 asked which layer deflects radio waves. UPSC 2011 offered ozone as the reason, which is false.", "fig": "radio"}
     ]
   });
 })();
